@@ -1,5 +1,7 @@
 package peter.liu.simplifypath;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.LinkedList;
 import java.util.Stack;
 
@@ -14,93 +16,27 @@ import java.util.Stack;
 public class Solution {
 
 	public String simplifyPath(String path) {
-		Stack<Character> stack = new Stack<>();
-		char[] charArray = path.toCharArray();
-		for (int i = 0; i < charArray.length; i++) {
-			char character = charArray[i];
-			if (character == '.') {
-				if (stack.isEmpty() || stack.lastElement() != '.') {
-					stack.push(character);
-				} else {
-					if (i < charArray.length - 1 && charArray[i + 1] == '.') {
-						stack.push('.');
-						continue;
-					}
-					if (i < charArray.length - 1 && charArray[i + 1] == '/') {
-						if (stack.size() > 0 && stack.lastElement() == '/')
-							continue;
-					}
-
-					stack.pop();
-					if (stack.size() == 1 && stack.lastElement() == '/') {
-						if ((i < charArray.length - 1 && charArray[i + 1] == '/')
-								|| i == charArray.length - 1) {
-							continue;
-						}
-					}
-					if (stack.size() > 1 && stack.lastElement() == '/') {
-						stack.pop();
-						while (stack.size() > 1 && stack.lastElement() != '/') {
-							stack.pop();
-						}
-					} else {
-						stack.push('.');
-						stack.push('.');
-					}
-				}
-			} else if (character == '/') {
-				if (stack.size() > 0 && stack.lastElement() == '/') {
-					continue;
-				}
-				if (stack.size() > 1 && stack.lastElement() == '.') {
-					stack.pop();
-					if (stack.lastElement() == '/') {
-						continue;
-					} else {
-						stack.push('.');
-						stack.push(character);
-					}
-
-				} else {
-					stack.push(character);
-				}
-			} else {
-				stack.push(character);
-			}
-		}
-		LinkedList<Character> queue = new LinkedList<>();
-		while (stack.size() > 0) {
-			queue.addFirst(stack.pop());
-		}
-		while (queue.size() > 1 && queue.getLast().equals(new Character('/'))) {
-			queue.removeLast();
-		}
-
-		int numberRemoved = 0;
-		while (queue.size() > 1 && queue.getLast().equals(new Character('.'))) {
-			queue.removeLast();
-			numberRemoved++;
-
-		}
-		if (numberRemoved <= 2) {
-			while (queue.size() > 1
-					&& queue.getLast().equals(new Character('/'))) {
-				queue.removeLast();
-			}
-		}
-		StringBuffer sb = new StringBuffer();
-		for (Character ch : queue) {
-			sb.append(ch);
-		}
-
-		if (numberRemoved > 2) {
-			while (numberRemoved > 0) {
-				sb.append('.');
-				numberRemoved--;
-			}
-		}
-
-		return sb.toString();
-
+		String[] splited = path.split("/");
+        Deque<String> stack = new ArrayDeque<> ();
+        for (String s: splited) {
+            if (s.isEmpty() || ".".equals(s)) {
+                continue;
+            } 
+            
+            if ("..".equals(s)) {
+                stack.pollLast();
+            } else {
+                stack.offerLast(s);
+            }
+        }
+        
+        StringBuilder result = new StringBuilder();
+        for (String s: stack) {
+            result.append("/").append(s);
+        }
+        if (result.isEmpty()) {
+            result.append("/");
+        }
+        return result.toString();
 	}
 }

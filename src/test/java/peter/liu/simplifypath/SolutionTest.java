@@ -8,11 +8,8 @@ public class SolutionTest {
 
 	@Test
 	public void test() {
-		System.out.println(new Solution().simplifyPath("/a/./b/../../c/"));
-		
-		
-//		System.out.println(new Solution().simplifyPath("/abc/..."));
-		
+		assertEquals("/home", new Solution().simplifyPath("/home/"));
+
 	}
 
 }

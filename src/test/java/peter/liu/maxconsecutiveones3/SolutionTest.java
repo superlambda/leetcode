@@ -12,4 +12,9 @@ public class SolutionTest {
 		assertEquals(4, new Solution().longestOnes(nums, 1));
 	}
 
+	@Test
+	public void testLongestOnes2() {
+		int nums[] = {0, 0, 0, 0, 1};
+		assertEquals(2, new Solution().longestOnes(nums, 1));
+	}
 }
