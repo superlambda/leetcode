@@ -1,4 +1,4 @@
-package interview.learn.from.heart;
+package interview.learn_from_heart;
 
 import java.util.HashMap;
 import java.util.Map;
