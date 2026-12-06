@@ -2,6 +2,7 @@ package interview.learn_from_heart;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -32,5 +33,9 @@ public class FixedThreadPoolDemo {
                 pool.shutdownNow();
             }
         }
+        // Callable<Integer> task = () -> 100;
+
+        // Integer result = task.call();
+        // System.out.println(result);
     }
 }

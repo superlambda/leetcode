@@ -1,7 +1,9 @@
 package interview.learn_from_heart;
 
 import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.Callable;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Future;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
@@ -51,4 +53,40 @@ public class BoundedThreadPoolDemo {
 
     }
 
+    // Use Callable and Future
+    // @SuppressWarnings("resource")
+    // public static void main(String[] args) throws InterruptedException{
+    //     ThreadPoolExecutor pool = new ThreadPoolExecutor(1, 2, 
+    //         30, 
+    //         TimeUnit.SECONDS, new ArrayBlockingQueue<>(1), new ThreadPoolExecutor.AbortPolicy());
+    //         CountDownLatch release = new CountDownLatch(1);
+    //         AtomicInteger completed = new AtomicInteger();
+    //         Callable<AtomicInteger> task = () -> {
+    //             try {
+    //                 release.await();
+    //                 completed.incrementAndGet();
+    //             } catch (InterruptedException e) {
+    //                 Thread.currentThread().isInterrupted();
+    //             }
+    //             return completed;
+    //         };
+
+    //         try {
+    //             pool.submit(task);
+    //             pool.submit(task);
+    //             pool.submit(task);
+    //             try {
+    //                 Future<AtomicInteger> result = pool.submit(task);
+    //             } catch (RejectedExecutionException e) {
+    //                 System.out.println("Rejected");
+    //             }
+    //         } finally {
+    //             release.countDown();
+    //             pool.shutdown();
+    //             if (!pool.awaitTermination(5, TimeUnit.SECONDS)) {
+    //                 pool.shutdownNow();
+    //             }
+    //         }
+    //         System.out.println(completed.get()); // 3
+    // }
 }
