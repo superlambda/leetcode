@@ -31,6 +31,10 @@ Requires JDK 26+ (`pom.xml` sets `<release>26</release>`) and Maven 3.10+. No li
 - `python/` — standalone Python practice scripts. `test_aggregate_quotes.py` uses a hand-rolled `main()` runner based on plain `test_*` functions and asserts, not pytest or unittest.
 - Non-Java files under `src/main/java` are packaged as resources by `pom.xml`, so `.properties`, `.csv`, and `.txt` fixtures live next to the classes that use them.
 
+## Commit messages
+
+- Do not append `Co-Authored-By: Claude Code` or any other Claude attribution trailer to commit messages. The message should contain only the subject and body.
+
 ## Notes
 
 - Match the existing tab indentation; nearly all Java sources use tabs.
