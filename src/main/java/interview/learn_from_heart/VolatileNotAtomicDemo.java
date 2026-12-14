@@ -3,7 +3,10 @@ package interview.learn_from_heart;
 import java.util.concurrent.BrokenBarrierException;
 import java.util.concurrent.CyclicBarrier;
 
-//反例——volatile 读改写依然会丢更新。用 barrier 构造确定性交错，而不是靠概率碰撞。
+/**
+ * 反例——volatile 读改写依然会丢更新。用 barrier 构造确定性交错，而不是靠概率碰撞。
+ * VolatileNotAtomicDemo
+ */
 public class VolatileNotAtomicDemo {
 
     private static volatile int value;

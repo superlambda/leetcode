@@ -15,7 +15,7 @@ public class ReentrantLockCounterDemo {
     }
 
     public int get() {
-        lock.lock();;
+        lock.lock();
         try {
             return value;
         } finally {
@@ -25,9 +25,9 @@ public class ReentrantLockCounterDemo {
 
     public static void main(String[] args) throws InterruptedException{
         ReentrantLockCounterDemo counter = new ReentrantLockCounterDemo();
-
+        
         Runnable task = () -> {
-            for (int i=0; i< 10_000; i++) {
+            for (int i=0; i < 10_000; i++){
                 counter.increment();
             }
         };

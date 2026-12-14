@@ -76,10 +76,7 @@ public class ProducerConsumerDemo {
             }
         }, "Producer");
         consumer.start();
-        // Thread.sleep(1000);
-        // consumer.interrupt();
         producer.start();
-
     }
 
 }

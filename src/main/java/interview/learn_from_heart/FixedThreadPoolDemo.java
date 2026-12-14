@@ -33,6 +33,7 @@ public class FixedThreadPoolDemo {
                 pool.shutdownNow();
             }
         }
+
         // Callable<Integer> task = () -> 100;
 
         // Integer result = task.call();

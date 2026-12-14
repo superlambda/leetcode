@@ -8,13 +8,6 @@ import java.util.Map;
  * ConfinedHashMapDemo
  */
 public class ConfinedHashMapDemo {
-    // public static void main(String[] args) {
-    //     Map<String, Integer> counts = new HashMap<>();
-    //     for (int i = 0; i< 2_000; i++) {
-    //         counts.put("orders", counts.getOrDefault("orders", 0) + 1);
-    //     }
-    //     System.out.println(counts.get("orders")); // 2000
-    // }
     public static void main(String[] args) {
         Map<String, Integer> counts = new HashMap<>();
         for (int i = 0; i < 2_000; i++) {
