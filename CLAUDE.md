@@ -10,11 +10,11 @@ A single-module Maven project containing LeetCode solutions, interview coding ex
 
 ```bash
 mvn clean test                                          # compile and run every test
-mvn -Dtest=peter.liu.twosum.SolutionTest test           # one test class (preferred)
+mvn -Dtest=leetcode.twosum.SolutionTest test           # one test class (preferred)
 mvn -Dtest=SolutionTest test                            # EVERY class named SolutionTest, across all packages
-mvn -Dtest=peter.liu.maxconsecutiveones3.SolutionTest#testLongestOnes test   # one test method
+mvn -Dtest=leetcode.maxconsecutiveones3.SolutionTest#testLongestOnes test   # one test method
 mvn -q compile                                          # compile only
-java -cp target/classes peter.liu.binarytreeinordertraversal.Solution        # run a dependency-free main() demo
+java -cp target/classes leetcode.binarytreeinordertraversal.Solution        # run a dependency-free main() demo
 python3 python/test_aggregate_quotes.py                 # Python self-tests (custom runner, not pytest)
 python3 python/aggregate_quotes.py                      # run the Python demo
 ```
@@ -23,7 +23,7 @@ Requires JDK 26+ (`pom.xml` sets `<release>26</release>`) and Maven 3.10+. No li
 
 ## Structure
 
-- `src/main/java/peter/liu/<problem>/` — one package per LeetCode problem, named after the lowercased problem title (e.g. `twosum`, `maxconsecutiveones3`). The entry point is `Solution`; a few design problems expose their own class instead (`LRUCache`, `MinStack`, `BSTIterator`, `VersionControl`).
+- `src/main/java/leetcode/<problem>/` — one package per LeetCode problem, named after the lowercased problem title (e.g. `twosum`, `maxconsecutiveones3`). The entry point is `Solution`; a few design problems expose their own class instead (`LRUCache`, `MinStack`, `BSTIterator`, `VersionControl`).
 - `src/test/java/<same package>/SolutionTest.java` — tests mirror the main source package path exactly. Roughly half of the problem packages currently have tests; place new tests at the mirrored path.
 - Solution packages are deliberately self-contained: helper types such as `TreeNode` and `ListNode` are redefined inside each package rather than shared, so don't extract them into a common package.
 - `src/main/java/practice/<company|topic>/` — interview tasks (`nomura`, `tesla`) and Java language/concurrency demos. Some packages have mirrored tests.
