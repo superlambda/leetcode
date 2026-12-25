@@ -9,8 +9,9 @@ public class DclSingletonDemo {
 
     private static volatile DclSingletonDemo instance;
 
-    private DclSingletonDemo() {   
+    private DclSingletonDemo() {
     }
+
     public static DclSingletonDemo instance() {
         DclSingletonDemo result = instance;
         if (result == null) {
@@ -24,6 +25,7 @@ public class DclSingletonDemo {
         }
         return result;
     }
+
     public static void main(String[] args) {
         System.out.println(instance() == instance()); // true
     }

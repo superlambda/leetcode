@@ -10,16 +10,14 @@ import java.util.concurrent.Executors;
 public class InheritableThreadLocalDemo {
     private static final InheritableThreadLocal<String> USER = new InheritableThreadLocal<>();
 
-    public static void main(String[] args) throws Exception{
+    public static void main(String[] args) throws Exception {
         USER.set("alice");
-        ExecutorService pool = Executors.newSingleThreadExecutor();
-        try {
+        try (ExecutorService pool = Executors.newSingleThreadExecutor()) {
             System.out.println(pool.submit(() -> USER.get()).get()); // alice
             USER.set("bob");
             System.out.println(pool.submit(() -> USER.get()).get()); // 仍是 alice
         } finally {
             USER.remove();
-            pool.shutdown(); // 教学中结束该工作线程，不把污染留给长寿命池
         }
     }
 

@@ -9,16 +9,11 @@ import java.util.concurrent.Future;
  * FutureBlockingDemo
  */
 public class FutureBlockingDemo {
-    public static void main(String[] args) throws Exception{
-        ExecutorService pool = Executors.newFixedThreadPool(2);
-        try {
+    public static void main(String[] args) throws Exception {
+        try (ExecutorService pool = Executors.newFixedThreadPool(2)) {
             Future<Integer> price = pool.submit(() -> 100);
             Future<Integer> shipping = pool.submit(() -> 5);
             System.out.println(price.get() + shipping.get());
-            
-        } finally {
-            pool.shutdown();
         }
     }
-
 }

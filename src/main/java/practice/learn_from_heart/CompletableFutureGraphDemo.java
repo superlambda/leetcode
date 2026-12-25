@@ -13,8 +13,7 @@ import java.util.function.Function;
  */
 public class CompletableFutureGraphDemo {
     public static void main(String[] args) {
-        ExecutorService pool = Executors.newFixedThreadPool(2);
-        try {
+        try (ExecutorService pool = Executors.newFixedThreadPool(2)){
             CompletableFuture<Integer> price = CompletableFuture.supplyAsync(() -> 100, pool);
 
             CompletableFuture<Integer> discounted = price
@@ -26,8 +25,6 @@ public class CompletableFutureGraphDemo {
                 .thenCombine(shipping, Integer::sum)
                 .thenApply(total -> "total=" + total);
             System.out.println(result.join());
-        } finally {
-            pool.shutdown();
         }
     }
 }

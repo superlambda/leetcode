@@ -51,43 +51,111 @@ public class BoundedThreadPoolDemo {
     //     }
     //     System.out.println(completed.get()); // 3
     // }
-
+    
+    // JDK 19+ 的写法
+    // public static void main(String[] args) {
+    //     CountDownLatch release = new CountDownLatch(1);
+    //     AtomicInteger completed = new AtomicInteger();
+    //     try (ThreadPoolExecutor pool = new ThreadPoolExecutor(1, 2,
+    //         30,
+    //         TimeUnit.SECONDS,
+    //         new ArrayBlockingQueue<>(1),
+    //         new ThreadPoolExecutor.AbortPolicy())) {
+    //         Runnable task = () -> {
+    //             try {
+    //                 release.await();
+    //                 completed.incrementAndGet();
+    //             } catch (InterruptedException e) {
+    //                 Thread.currentThread().interrupt();
+    //             }
+    //         };
+    //         try {
+    //             pool.execute(task);
+    //             pool.execute(task);
+    //             pool.execute(task);
+    //             try {
+    //                 pool.execute(task);
+    //             } catch (RejectedExecutionException e) {
+    //                 System.out.println("rejected");
+    //             }
+    //         } finally {
+    //             release.countDown();
+    //         }
+    //     }
+    //     System.out.println(completed.get());
+    // }
 
 
     // Use Callable and Future
-    @SuppressWarnings("resource")
-    public static void main(String[] args) throws InterruptedException{
-        ThreadPoolExecutor pool = new ThreadPoolExecutor(1, 2, 
-            30, 
-            TimeUnit.SECONDS, new ArrayBlockingQueue<>(1), new ThreadPoolExecutor.AbortPolicy());
-            CountDownLatch release = new CountDownLatch(1);
-            AtomicInteger completed = new AtomicInteger();
+    // @SuppressWarnings("resource")
+    // public static void main(String[] args) throws InterruptedException{
+    //     ThreadPoolExecutor pool = new ThreadPoolExecutor(1, 2, 
+    //         30, 
+    //         TimeUnit.SECONDS, new ArrayBlockingQueue<>(1), new ThreadPoolExecutor.AbortPolicy());
+    //         CountDownLatch release = new CountDownLatch(1);
+    //         AtomicInteger completed = new AtomicInteger();
     
-            Callable<AtomicInteger> task = () -> {
+    //         Callable<AtomicInteger> task = () -> {
+    //             try {
+    //                 release.await();
+    //                 completed.incrementAndGet();
+    //             } catch (InterruptedException e) {
+    //                 Thread.currentThread().interrupt();
+    //             }
+    //             return completed;
+    //         };
+    //         try {
+    //             pool.submit(task);
+    //             pool.submit(task);
+    //             pool.submit(task);
+    //             try {
+    //                 Future<AtomicInteger> result = pool.submit(task);
+    //             } catch (RejectedExecutionException e) {
+    //                 System.out.println("Rejected");
+    //             }
+    //         } finally {
+    //             release.countDown();
+    //             pool.shutdown();
+    //             if (!pool.awaitTermination(5, TimeUnit.SECONDS)) {
+    //                 pool.shutdownNow();
+    //             }
+    //         }
+    //         System.out.println(completed.get()); // 3
+    // }
+    // Use Callable and auto closeable
+    public static void main(String[] args) {
+        CountDownLatch release = new CountDownLatch(1);
+        AtomicInteger completed = new AtomicInteger();
+        try (ThreadPoolExecutor pool = new ThreadPoolExecutor(1, 2, 
+            30, 
+            TimeUnit.SECONDS, 
+            new ArrayBlockingQueue<>(1),
+            new ThreadPoolExecutor.AbortPolicy())) {
+            
+                Callable<AtomicInteger> task = () -> {
+                    try {
+                        release.await();
+                        completed.incrementAndGet();
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                    }
+                    return completed;
+                };
                 try {
-                    release.await();
-                    completed.incrementAndGet();
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
+                    pool.submit(task);
+                    pool.submit(task);
+                    pool.submit(task);
+                    try {
+                        Future<AtomicInteger> result = pool.submit(task);
+                    } catch (RejectedExecutionException e) {
+                        System.out.println("Rejected");
+                    }
+                } finally {
+                    release.countDown();
                 }
-                return completed;
-            };
-            try {
-                pool.submit(task);
-                pool.submit(task);
-                pool.submit(task);
-                try {
-                    Future<AtomicInteger> result = pool.submit(task);
-                } catch (RejectedExecutionException e) {
-                    System.out.println("Rejected");
-                }
-            } finally {
-                release.countDown();
-                pool.shutdown();
-                if (!pool.awaitTermination(5, TimeUnit.SECONDS)) {
-                    pool.shutdownNow();
-                }
-            }
-            System.out.println(completed.get()); // 3
+
+        }
+        System.out.println(completed);
     }
+
 }

@@ -35,6 +35,7 @@ public class LambdaIdentityDemo {
                 .map(String::toUpperCase)
                 .sorted()
                 .toList();
+
         System.out.println(result2);
 
         Stream<String> stream = names.stream()

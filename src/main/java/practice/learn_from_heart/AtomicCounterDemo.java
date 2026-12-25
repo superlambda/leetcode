@@ -24,5 +24,4 @@ public class AtomicCounterDemo {
         System.out.println(counter.get()); // 20000
 
     }
-
 }

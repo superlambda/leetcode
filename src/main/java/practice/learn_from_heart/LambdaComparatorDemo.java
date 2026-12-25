@@ -17,6 +17,7 @@ public class LambdaComparatorDemo {
             int byLength = Integer.compare(left.length(), right.length());
             return byLength != 0 ? byLength : left.compareTo(right);
         });
+
         System.out.println(names); // [amy, bob, Alice]
 
         // final int offset = 10;

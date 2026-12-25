@@ -20,7 +20,5 @@ public class LinkedHashMapDemo {
         cache.get("a");
         cache.put("c", 3);
         System.out.println(cache.keySet());
-
-
     }
 }

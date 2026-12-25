@@ -9,14 +9,15 @@ import java.util.concurrent.CountDownLatch;
 public class InterruptHandlingDemo {
     public static void main(String[] args) throws InterruptedException {
         CountDownLatch newReleased = new CountDownLatch(1);
-        Thread worker = new Thread(() -> {
+        Runnable task = () -> {
             try {
                 newReleased.await();
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
                 System.out.println("cancelled=" + Thread.currentThread().isInterrupted());
             }
-        });
+        };
+        Thread worker = new Thread(task);
         worker.start();
         worker.interrupt();
         worker.join();

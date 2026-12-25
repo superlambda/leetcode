@@ -16,8 +16,8 @@ public class HolderSingletonDemo {
     public static HolderSingletonDemo instance() {
         return Holder.INSTANCE;
     }
+
     public static void main(String[] args) {
         System.out.println(instance() == instance()); // true
     }
-
 }

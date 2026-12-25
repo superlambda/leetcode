@@ -5,18 +5,6 @@ package practice.learn_from_heart;
  * EnumSingletonDemo
  */
 public class EnumSingletonDemo {
-    // enum Service {
-	// 	INSTANCE;
-
-	// 	String nameOfService() {
-	// 		return "billing";
-	// 	}
-	// }
-
-	// public static void main(String[] args) {
-	// 	System.out.println(Service.INSTANCE.nameOfService());
-	// 	System.out.println(Service.INSTANCE == Service.valueOf("INSTANCE")); // true
-	// }
     enum Service {
         INSTANCE;
         String nameOfService() {

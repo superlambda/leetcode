@@ -8,7 +8,7 @@ import java.util.Map;
  * ConfinedHashMapDemo
  */
 public class ConfinedHashMapDemo {
-    public static void main(String[] args) {
+     public static void main(String[] args) {
         Map<String, Integer> counts = new HashMap<>();
         for (int i = 0; i < 2_000; i++) {
             counts.put("orders", counts.getOrDefault("orders", 0) + 1);
